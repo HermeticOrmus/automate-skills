@@ -1,0 +1,12 @@
+{
+  "name": "automate",
+  "description": "Turn a repetitive task into a reliable automation script: scope the task, pick the simplest tool, implement the smallest version, add error handling and idempotency, dry-run then schedule.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/automate-skills",
+  "repository": "https://github.com/HermeticOrmus/automate-skills",
+  "license": "MIT",
+  "keywords": ["automation", "scripting", "bash", "idempotency"]
+}

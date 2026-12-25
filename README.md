@@ -15,6 +15,8 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+Install it in one line: see [Install](#install).
+
 ---
 
 ## The problem
@@ -41,6 +43,43 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked automations: [`EXAMPLES.md`](EXAM
 
 ## Install
 
+### In Claude Code, one line
+
+```bash
+claude plugin install automate --marketplace HermeticOrmus/automate-skills
+```
+
+This adds the repository as a plugin marketplace and installs the `automate` plugin. The plugin carries the skill in [`skills/automate/`](skills/automate/), which Claude Code lists as `automate:automate`. The one-step form needs Claude Code 2.1.275 or later. On an older version, run the two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/automate-skills
+claude plugin install automate@automate-skills
+```
+
+### In other agents, one line
+
+The [`skills`](https://skills.sh/docs) CLI installs the same skill into the current project for the agents it supports:
+
+```bash
+npx skills add HermeticOrmus/automate-skills
+```
+
+To see what it would install first:
+
+```bash
+npx skills add HermeticOrmus/automate-skills --list
+```
+
+### By hand
+
+The fallback when you want no tool in between: clone the repository and copy the skill folder into your personal skills directory.
+
+```bash
+git clone https://github.com/HermeticOrmus/automate-skills
+mkdir -p ~/.claude/skills
+cp -r automate-skills/skills/automate ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -49,15 +88,12 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/automate-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/automate/`](skills/automate/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
-
 ### As an `/automate` slash command
 
 Save [`CLAUDE.md`](CLAUDE.md) (or a thin wrapper that points at it) as `~/.claude/commands/automate.md`. Claude Code then exposes it as `/automate`, which runs the protocol against whatever task you describe.
 
 ```bash
+mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/automate.md https://raw.githubusercontent.com/HermeticOrmus/automate-skills/main/CLAUDE.md
 ```
 
