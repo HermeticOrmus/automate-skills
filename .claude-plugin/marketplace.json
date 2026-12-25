@@ -1,0 +1,15 @@
+{
+  "name": "automate-skills",
+  "description": "One plugin: the automate skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "automate",
+      "source": "./",
+      "description": "Turn a repetitive task into a reliable automation script: scope the task, pick the simplest tool, implement the smallest version, add error handling and idempotency, dry-run then schedule."
+    }
+  ]
+}
